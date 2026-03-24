@@ -1,0 +1,134 @@
+{
+  "display_information": {
+    "name": "SlackBrain",
+    "description": "Organizational Knowledge & Memory - Find answers, experts, and decisions buried in your Slack history",
+    "background_color": "#1a1a2e",
+    "long_description": "SlackBrain transforms your Slack workspace into a searchable knowledge base. It uses AI to find answers to questions from your message history, identify topic experts, capture tribal knowledge, log decisions, generate briefings for new team members, and deliver personalized daily digests. Six integrated features share a unified data layer so your organization's knowledge is always findable.\n\n/ask - AI-powered knowledge search across all public channels\n/who - Find internal experts on any topic\n/tribal - Capture knowledge with emoji reactions\n/decision - Log and find decisions with full context\n/context - Generate briefings for new team members\n/digest - Personalized daily knowledge briefings"
+  },
+  "features": {
+    "app_home": {
+      "home_tab_enabled": true,
+      "messages_tab_enabled": false,
+      "messages_tab_read_only_enabled": false
+    },
+    "bot_user": {
+      "display_name": "SlackBrain",
+      "always_online": true
+    },
+    "shortcuts": [],
+    "slash_commands": [
+      {
+        "command": "/ask",
+        "url": "https://your-app-url.com/slack/events",
+        "description": "Search your workspace knowledge",
+        "usage_hint": "[your question]",
+        "should_escape": false
+      },
+      {
+        "command": "/who",
+        "url": "https://your-app-url.com/slack/events",
+        "description": "Find experts on a topic",
+        "usage_hint": "[topic or skill]",
+        "should_escape": false
+      },
+      {
+        "command": "/know",
+        "url": "https://your-app-url.com/slack/events",
+        "description": "Search captured knowledge base",
+        "usage_hint": "[search query]",
+        "should_escape": false
+      },
+      {
+        "command": "/decision",
+        "url": "https://your-app-url.com/slack/events",
+        "description": "Log a decision",
+        "usage_hint": "",
+        "should_escape": false
+      },
+      {
+        "command": "/find-decision",
+        "url": "https://your-app-url.com/slack/events",
+        "description": "Search decision log",
+        "usage_hint": "[search query]",
+        "should_escape": false
+      },
+      {
+        "command": "/context",
+        "url": "https://your-app-url.com/slack/events",
+        "description": "Generate a briefing for a team member",
+        "usage_hint": "@person #channel",
+        "should_escape": false
+      },
+      {
+        "command": "/context-update",
+        "url": "https://your-app-url.com/slack/events",
+        "description": "Get incremental update since last briefing",
+        "usage_hint": "@person #channel",
+        "should_escape": false
+      },
+      {
+        "command": "/digest",
+        "url": "https://your-app-url.com/slack/events",
+        "description": "Manage your daily digest settings",
+        "usage_hint": "[on|off|now|time HH:MM]",
+        "should_escape": false
+      }
+    ]
+  },
+  "oauth_config": {
+    "redirect_urls": [
+      "https://your-app-url.com/slack/oauth_redirect"
+    ],
+    "scopes": {
+      "bot": [
+        "app_mentions:read",
+        "bookmarks:read",
+        "channels:history",
+        "channels:join",
+        "channels:read",
+        "chat:write",
+        "commands",
+        "emoji:read",
+        "files:read",
+        "groups:history",
+        "groups:read",
+        "im:history",
+        "im:read",
+        "im:write",
+        "links:read",
+        "mpim:history",
+        "mpim:read",
+        "pins:read",
+        "reactions:read",
+        "search:read",
+        "team:read",
+        "usergroups:read",
+        "users:read",
+        "users:read.email",
+        "users.profile:read"
+      ]
+    }
+  },
+  "settings": {
+    "event_subscriptions": {
+      "request_url": "https://your-app-url.com/slack/events",
+      "bot_events": [
+        "app_home_opened",
+        "app_uninstalled",
+        "message.channels",
+        "message.groups",
+        "member_joined_channel",
+        "reaction_added",
+        "reaction_removed",
+        "tokens_revoked"
+      ]
+    },
+    "interactivity": {
+      "is_enabled": true,
+      "request_url": "https://your-app-url.com/slack/events"
+    },
+    "org_deploy_enabled": false,
+    "socket_mode_enabled": true,
+    "token_rotation_enabled": false
+  }
+}
